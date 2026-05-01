@@ -28,7 +28,7 @@ dev_dependencies:
     sdk: flutter
   flutter_lints: ^5.0.0
   isar_generator: ^3.1.0+1
-  riverpod_generator: ^2.4.0
+  riverpod_generator: ^2.4.0  # 2.4.x is the highest version compatible with isar_generator 3.x (needs analyzer <6.0.0 / source_gen ^1.x); riverpod_generator >=2.6.1 requires source_gen ^2.x which conflicts. Upgrade together with isar 4.x when available.
   build_runner: ^2.4.13
   # custom_lint and riverpod_lint are excluded: isar_generator 3.x requires
   # analyzer <6.0.0, which conflicts with riverpod_lint >=2.6.1 (needs ^6.7.0 or ^7.0.0).
