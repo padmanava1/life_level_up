@@ -27,7 +27,7 @@ class LoadingShimmer extends StatelessWidget {
         .animate(onPlay: (c) => c.repeat())
         .shimmer(
           duration: 1200.ms,
-          color: AppColors.textMuted.withOpacity(0.3),
+          color: Colors.white.withValues(alpha: 0.1),
         );
   }
 }
