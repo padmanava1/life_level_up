@@ -55,4 +55,21 @@ void main() {
       expect(XpEngine.levelName(5), 'Elite');
     });
   });
+
+  group('XpEngine.xpNeededForLevel', () {
+    test('returns 0 for level 1', () => expect(XpEngine.xpNeededForLevel(1), 0));
+    test('returns 100 for level 2', () => expect(XpEngine.xpNeededForLevel(2), 100));
+    test('returns 250 for level 3', () => expect(XpEngine.xpNeededForLevel(3), 250));
+    test('returns 500 for level 4', () => expect(XpEngine.xpNeededForLevel(4), 500));
+    test('returns 1000 for level 5 (Elite)', () => expect(XpEngine.xpNeededForLevel(5), 1000));
+    test('returns 0 for unknown level', () => expect(XpEngine.xpNeededForLevel(99), 0));
+  });
+
+  group('XpEngine.xpNeededForNextLevel', () {
+    test('returns 100 for level 1', () => expect(XpEngine.xpNeededForNextLevel(1), 100));
+    test('returns 250 for level 2', () => expect(XpEngine.xpNeededForNextLevel(2), 250));
+    test('returns 500 for level 3', () => expect(XpEngine.xpNeededForNextLevel(3), 500));
+    test('returns 1000 for level 4', () => expect(XpEngine.xpNeededForNextLevel(4), 1000));
+    test('returns null for level 5 (max level)', () => expect(XpEngine.xpNeededForNextLevel(5), isNull));
+  });
 }
