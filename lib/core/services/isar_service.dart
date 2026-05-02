@@ -3,6 +3,8 @@ import 'package:path_provider/path_provider.dart';
 import '../../shared/models/user_profile.dart';
 import '../../shared/models/habit_entry.dart';
 import '../../shared/models/daily_score.dart';
+import '../../shared/models/workout_log.dart';
+import '../../shared/models/planner_task.dart';
 
 class IsarService {
   IsarService._();
@@ -19,7 +21,13 @@ class IsarService {
   Future<Isar> _open() async {
     final dir = await getApplicationDocumentsDirectory();
     return Isar.open(
-      [UserProfileSchema, HabitEntrySchema, DailyScoreSchema],
+      [
+        UserProfileSchema,
+        HabitEntrySchema,
+        DailyScoreSchema,
+        WorkoutLogSchema,
+        PlannerTaskSchema,
+      ],
       directory: dir.path,
     );
   }
