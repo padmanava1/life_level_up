@@ -119,7 +119,7 @@ class _HabitIcon extends StatelessWidget {
       height: 40,
       decoration: BoxDecoration(
         color: isDone
-            ? AppColors.accent.withOpacity(0.15)
+            ? AppColors.accent.withValues(alpha: 0.15)
             : AppColors.surfaceAlt,
         borderRadius: BorderRadius.circular(12),
       ),
