@@ -6,7 +6,7 @@ part of 'habits_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$habitsNotifierHash() => r'6c710080f1beeaa5a3f56dfe19511ae91be6a5bd';
+String _$habitsNotifierHash() => r'69fe5ad096b9dbf9761e91fd23a139af23943c21';
 
 /// See also [HabitsNotifier].
 @ProviderFor(HabitsNotifier)

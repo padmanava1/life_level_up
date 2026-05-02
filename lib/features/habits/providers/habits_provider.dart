@@ -27,15 +27,16 @@ class HabitsNotifier extends _$HabitsNotifier {
     final count = await isar.habitEntrys.filter().dateKeyEqualTo(dateKey).count();
     if (count >= HabitConstants.habits.length) return;
 
-    await isar.writeTxn(() async {
-      for (final habit in HabitConstants.habits) {
-        final exists = await isar.habitEntrys
+    final existingTypes = (await isar.habitEntrys
             .filter()
             .dateKeyEqualTo(dateKey)
-            .and()
-            .habitTypeEqualTo(habit.type)
-            .findFirst();
-        if (exists == null) {
+            .findAll())
+        .map((e) => e.habitType)
+        .toSet();
+
+    await isar.writeTxn(() async {
+      for (final habit in HabitConstants.habits) {
+        if (!existingTypes.contains(habit.type)) {
           await isar.habitEntrys.put(
             HabitEntry()
               ..dateKey = dateKey
@@ -98,9 +99,10 @@ class HabitsNotifier extends _$HabitsNotifier {
     required bool isDone,
     required int xp,
   }) async {
+    final existingScore = await isar.dailyScores.filter().dateKeyEqualTo(dateKey).findFirst();
     await isar.writeTxn(() async {
-      var score = await isar.dailyScores.filter().dateKeyEqualTo(dateKey).findFirst();
-      if (score == null) {
+      final DailyScore score;
+      if (existingScore == null) {
         score = DailyScore()
           ..dateKey = dateKey
           ..completedCount = isDone ? 1 : 0
@@ -108,9 +110,12 @@ class HabitsNotifier extends _$HabitsNotifier {
           ..scorePercent = isDone ? (1 / HabitConstants.habits.length * 100) : 0.0
           ..totalXpEarned = isDone ? xp : 0;
       } else {
-        score.completedCount = (score.completedCount + (isDone ? 1 : -1)).clamp(0, HabitConstants.habits.length);
-        score.totalXpEarned = (score.totalXpEarned + (isDone ? xp : -xp)).clamp(0, 1450);
-        score.scorePercent = score.completedCount / score.totalCount * 100;
+        existingScore.completedCount =
+            (existingScore.completedCount + (isDone ? 1 : -1)).clamp(0, HabitConstants.habits.length);
+        existingScore.totalXpEarned =
+            (existingScore.totalXpEarned + (isDone ? xp : -xp)).clamp(0, 145);
+        existingScore.scorePercent = existingScore.completedCount / existingScore.totalCount * 100;
+        score = existingScore;
       }
       await isar.dailyScores.put(score);
     });
@@ -122,39 +127,46 @@ class HabitsNotifier extends _$HabitsNotifier {
     required bool isDone,
     required int xp,
   }) async {
-    var profile = await isar.userProfiles.where().findFirst();
-    if (profile == null) return;
+    int? levelUpTo;
 
-    if (isDone) {
-      final todayKey = AppDateUtils.todayKey();
-      final isFirstActivityToday = profile.lastActiveDateKey != todayKey;
+    await isar.writeTxn(() async {
+      final profile = await isar.userProfiles.where().findFirst();
+      if (profile == null) return;
 
-      final newStreak = StreakCalculator.compute(
-        currentStreak: profile.currentStreak,
-        lastActiveDateKey: profile.lastActiveDateKey,
-        todayKey: todayKey,
-      );
+      if (isDone) {
+        final todayKey = AppDateUtils.todayKey();
+        final isFirstActivityToday = profile.lastActiveDateKey != todayKey;
+        final newStreak = StreakCalculator.compute(
+          currentStreak: profile.currentStreak,
+          lastActiveDateKey: profile.lastActiveDateKey,
+          todayKey: todayKey,
+        );
+        final streakBonus = isFirstActivityToday ? XpEngine.streakBonusXp(newStreak) : null;
+        final oldLevel = profile.currentLevel;
+        final newXp = profile.totalXp + xp + (streakBonus ?? 0);
+        final newLevel = XpEngine.levelForXp(newXp);
 
-      final streakBonus = isFirstActivityToday ? XpEngine.streakBonusXp(newStreak) : null;
-      final oldLevel = profile.currentLevel;
+        profile
+          ..totalXp = newXp
+          ..currentLevel = newLevel
+          ..currentStreak = newStreak
+          ..longestStreak = newStreak > profile.longestStreak ? newStreak : profile.longestStreak
+          ..lastActiveDateKey = todayKey;
 
-      profile
-        ..totalXp = profile.totalXp + xp + (streakBonus ?? 0)
-        ..currentLevel = XpEngine.levelForXp(profile.totalXp + xp + (streakBonus ?? 0))
-        ..currentStreak = newStreak
-        ..longestStreak = newStreak > profile.longestStreak ? newStreak : profile.longestStreak
-        ..lastActiveDateKey = todayKey;
+        await isar.userProfiles.put(profile);
 
-      await isar.writeTxn(() => isar.userProfiles.put(profile!));
-
-      if (profile.currentLevel > oldLevel) {
-        ref.read(levelUpEventProvider.notifier).state = profile.currentLevel;
+        if (newLevel > oldLevel) levelUpTo = newLevel;
+      } else {
+        final newXp = (profile.totalXp - xp).clamp(0, 999999);
+        profile
+          ..totalXp = newXp
+          ..currentLevel = XpEngine.levelForXp(newXp);
+        await isar.userProfiles.put(profile);
       }
-    } else {
-      profile
-        ..totalXp = (profile.totalXp - xp).clamp(0, 999999)
-        ..currentLevel = XpEngine.levelForXp((profile.totalXp - xp).clamp(0, 999999));
-      await isar.writeTxn(() => isar.userProfiles.put(profile!));
+    });
+
+    if (levelUpTo != null) {
+      ref.read(levelUpEventProvider.notifier).state = levelUpTo;
     }
   }
 
