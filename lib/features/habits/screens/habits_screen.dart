@@ -4,13 +4,14 @@ import '../../../core/constants/habit_constants.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_text_styles.dart';
-import '../../../core/utils/app_date_utils.dart';
 import '../../../shared/widgets/app_scaffold.dart';
 import '../../../shared/widgets/loading_shimmer.dart';
 import '../providers/habits_provider.dart';
 import '../widgets/date_strip.dart';
 import '../widgets/day_completion_ring.dart';
 import '../widgets/habit_tile.dart';
+
+const double _shimmerTileHeight = 72.0;
 
 class HabitsScreen extends ConsumerWidget {
   const HabitsScreen({super.key});
@@ -29,6 +30,7 @@ class HabitsScreen extends ConsumerWidget {
               completionPercent: state.completionPercent,
               completedCount: state.completedCount,
               totalCount: state.entries.length,
+              isToday: state.isToday,
               selectedDateKey: state.selectedDateKey,
             ),
             DateStrip(
@@ -72,18 +74,19 @@ class _HabitsHeader extends StatelessWidget {
   final double completionPercent;
   final int completedCount;
   final int totalCount;
+  final bool isToday;
   final String selectedDateKey;
 
   const _HabitsHeader({
     required this.completionPercent,
     required this.completedCount,
     required this.totalCount,
+    required this.isToday,
     required this.selectedDateKey,
   });
 
   @override
   Widget build(BuildContext context) {
-    final isToday = selectedDateKey == AppDateUtils.todayKey();
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, AppSpacing.md, AppSpacing.sm),
@@ -125,10 +128,10 @@ class _HabitsLoading extends StatelessWidget {
       padding: const EdgeInsets.all(AppSpacing.md),
       child: Column(
         children: List.generate(
-          10,
+          HabitConstants.habits.length,
           (i) => Padding(
             padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-            child: const LoadingShimmer(height: 72),
+            child: const LoadingShimmer(height: _shimmerTileHeight),
           ),
         ),
       ),
