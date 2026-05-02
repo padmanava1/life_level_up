@@ -19,7 +19,7 @@ class StreakCard extends StatelessWidget {
     return AppCard(
       child: Row(
         children: [
-          const Icon(Icons.local_fire_department, color: Colors.orangeAccent, size: 36),
+          const Icon(Icons.local_fire_department, color: AppColors.warning, size: 36),
           const SizedBox(width: AppSpacing.md),
           Expanded(
             child: Column(

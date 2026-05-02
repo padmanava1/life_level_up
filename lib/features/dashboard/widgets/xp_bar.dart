@@ -56,7 +56,7 @@ class XpBar extends StatelessWidget {
               duration: const Duration(milliseconds: 800),
               curve: Curves.easeInOutCubic,
               builder: (context, val, _) => ClipRRect(
-                borderRadius: BorderRadius.circular(4),
+                borderRadius: BorderRadius.circular(AppSpacing.xs),
                 child: LinearProgressIndicator(
                   value: val,
                   minHeight: 6,
@@ -83,12 +83,12 @@ class _LevelBadge extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: AppSpacing.xs),
       decoration: BoxDecoration(
         color: AppColors.accent,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(AppSpacing.sm),
       ),
       child: Text(
         'L$level',
         style: AppTextStyles.labelSmall.copyWith(
-          color: Colors.white,
+          color: AppColors.textPrimary,
           fontWeight: FontWeight.w700,
         ),
       ),

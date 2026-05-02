@@ -24,7 +24,7 @@ class HabitSummaryCard extends StatelessWidget {
             final isDone = entry?.isDone ?? false;
 
             return Padding(
-              padding: const EdgeInsets.symmetric(vertical: 4),
+              padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
               child: Row(
                 children: [
                   Icon(
