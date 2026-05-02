@@ -3,6 +3,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../../core/services/isar_provider.dart';
 import '../../../core/utils/app_date_utils.dart';
 import '../../../features/habits/providers/habits_provider.dart';
+import '../../../shared/models/habit_entry.dart';
 import '../../../shared/models/workout_log.dart';
 
 part 'fitness_provider.g.dart';

@@ -5,6 +5,8 @@ import '../../features/habits/screens/habits_screen.dart';
 import '../../features/fitness/screens/fitness_screen.dart';
 import '../../features/meals/screens/meals_screen.dart';
 import '../../features/more/screens/more_screen.dart';
+import '../../features/more/screens/notification_settings_screen.dart';
+import '../../features/planner/screens/planner_screen.dart';
 import '../../shared/widgets/app_shell.dart';
 import 'route_constants.dart';
 
@@ -32,7 +34,20 @@ final appRouter = GoRouter(
           GoRoute(path: RouteConstants.meals,    builder: (_, __) => const MealsScreen()),
         ]),
         StatefulShellBranch(routes: [
-          GoRoute(path: RouteConstants.more,     builder: (_, __) => const MoreScreen()),
+          GoRoute(
+            path: RouteConstants.more,
+            builder: (_, __) => const MoreScreen(),
+            routes: [
+              GoRoute(
+                path: 'planner',
+                builder: (_, __) => const PlannerScreen(),
+              ),
+              GoRoute(
+                path: 'notifications',
+                builder: (_, __) => const NotificationSettingsScreen(),
+              ),
+            ],
+          ),
         ]),
       ],
     ),
