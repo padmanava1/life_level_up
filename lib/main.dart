@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'core/router/app_router.dart';
 import 'core/services/isar_service.dart';
+import 'core/services/notification_service.dart';
 import 'core/theme/app_theme.dart';
-
-final flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -14,10 +12,7 @@ Future<void> main() async {
   await IsarService.instance.db;
   await IsarService.instance.getOrCreateProfile();
 
-  // Initialize local notifications
-  const androidInit = AndroidInitializationSettings('@mipmap/ic_launcher');
-  const initSettings = InitializationSettings(android: androidInit);
-  await flutterLocalNotificationsPlugin.initialize(initSettings);
+  await NotificationService.instance.init();
 
   runApp(const ProviderScope(child: LifeLevelUpApp()));
 }
