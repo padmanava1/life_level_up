@@ -35,25 +35,28 @@ class DashboardNotifier extends _$DashboardNotifier {
   @override
   Future<DashboardState> build() async {
     final isar = await ref.watch(isarDbProvider.future);
-    final todayKey = AppDateUtils.todayKey();
-
-    // Re-run whenever habits or profile change in Isar
-    final habitSub = isar.habitEntrys.watchLazy().listen((_) => ref.invalidateSelf());
-    final profileSub = isar.userProfiles.watchLazy().listen((_) => ref.invalidateSelf());
-    ref.onDispose(() {
-      habitSub.cancel();
-      profileSub.cancel();
-    });
+    final today = DateTime.now();
+    final todayKey = AppDateUtils.toDateKey(today);
 
     final profile = await isar.userProfiles.where().findFirst();
     final todayScore = await isar.dailyScores.filter().dateKeyEqualTo(todayKey).findFirst();
     final todayHabits = await isar.habitEntrys.filter().dateKeyEqualTo(todayKey).findAll();
 
+    // Subscribe after reads so watchers capture changes AFTER the snapshot
+    final habitSub = isar.habitEntrys.watchLazy().listen((_) => ref.invalidateSelf());
+    final profileSub = isar.userProfiles.watchLazy().listen((_) => ref.invalidateSelf());
+    final scoreSub = isar.dailyScores.watchLazy().listen((_) => ref.invalidateSelf());
+    ref.onDispose(() {
+      habitSub.cancel();
+      profileSub.cancel();
+      scoreSub.cancel();
+    });
+
     return DashboardState(
       profile: profile,
       todayScore: todayScore,
       todayHabits: todayHabits,
-      quote: QuotesConstants.quoteForDay(DateTime.now()),
+      quote: QuotesConstants.quoteForDay(today),
     );
   }
 }
