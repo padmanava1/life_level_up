@@ -5,6 +5,7 @@ import '../../shared/models/habit_entry.dart';
 import '../../shared/models/daily_score.dart';
 import '../../shared/models/workout_log.dart';
 import '../../shared/models/planner_task.dart';
+import '../../shared/models/meal_entry.dart';
 
 class IsarService {
   IsarService._();
@@ -27,6 +28,7 @@ class IsarService {
         DailyScoreSchema,
         WorkoutLogSchema,
         PlannerTaskSchema,
+        MealEntrySchema,
       ],
       directory: dir.path,
     );
