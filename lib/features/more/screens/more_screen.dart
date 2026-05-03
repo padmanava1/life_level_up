@@ -61,7 +61,7 @@ class MoreScreen extends StatelessWidget {
                 _MoreTile(
                   icon: Icons.bar_chart_rounded,
                   label: 'Stats & Analytics',
-                  isComingSoon: true,
+                  onTap: () => context.push(RouteConstants.stats),
                 ),
                 const SizedBox(height: AppSpacing.sm),
                 _MoreTile(
