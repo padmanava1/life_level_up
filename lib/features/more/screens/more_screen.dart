@@ -36,6 +36,12 @@ class MoreScreen extends StatelessWidget {
                   label: 'Notification Settings',
                   onTap: () => context.push(RouteConstants.notifications),
                 ),
+                const SizedBox(height: AppSpacing.sm),
+                _MoreTile(
+                  icon: Icons.shopping_cart_outlined,
+                  label: 'Grocery List',
+                  onTap: () => context.push(RouteConstants.grocery),
+                ),
                 const SizedBox(height: AppSpacing.lg),
                 Padding(
                   padding:
@@ -55,12 +61,6 @@ class MoreScreen extends StatelessWidget {
                 _MoreTile(
                   icon: Icons.bar_chart_rounded,
                   label: 'Stats & Analytics',
-                  isComingSoon: true,
-                ),
-                const SizedBox(height: AppSpacing.sm),
-                _MoreTile(
-                  icon: Icons.shopping_cart_outlined,
-                  label: 'Grocery List',
                   isComingSoon: true,
                 ),
                 const SizedBox(height: AppSpacing.sm),

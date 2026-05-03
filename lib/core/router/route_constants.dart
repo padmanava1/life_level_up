@@ -6,4 +6,5 @@ abstract final class RouteConstants {
   static const String more          = '/more';
   static const String planner       = '/more/planner';
   static const String notifications = '/more/notifications';
+  static const String grocery       = '/more/grocery';
 }

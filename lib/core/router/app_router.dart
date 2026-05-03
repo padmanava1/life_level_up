@@ -6,6 +6,7 @@ import '../../features/fitness/screens/fitness_screen.dart';
 import '../../features/meals/screens/meals_screen.dart';
 import '../../features/more/screens/more_screen.dart';
 import '../../features/more/screens/notification_settings_screen.dart';
+import '../../features/grocery/screens/grocery_screen.dart';
 import '../../features/planner/screens/planner_screen.dart';
 import '../../shared/widgets/app_shell.dart';
 import 'route_constants.dart';
@@ -45,6 +46,10 @@ final appRouter = GoRouter(
               GoRoute(
                 path: 'notifications',
                 builder: (_, __) => const NotificationSettingsScreen(),
+              ),
+              GoRoute(
+                path: 'grocery',
+                builder: (_, __) => const GroceryScreen(),
               ),
             ],
           ),
