@@ -5,6 +5,7 @@ import '../../../shared/models/reward_item.dart';
 import '../../../shared/models/habit_entry.dart';
 import '../../../shared/models/workout_log.dart';
 import '../../../shared/models/meal_entry.dart';
+import '../../../shared/models/user_profile.dart';
 
 part 'rewards_provider.g.dart';
 
@@ -42,8 +43,18 @@ class RewardsNotifier extends _$RewardsNotifier {
   Future<RewardsState> build() async {
     final isar = await ref.watch(isarDbProvider.future);
 
-    final sub = isar.rewardItems.watchLazy().listen((_) => ref.invalidateSelf());
-    ref.onDispose(sub.cancel);
+    final sub1 = isar.rewardItems.watchLazy().listen((_) => ref.invalidateSelf());
+    final sub2 = isar.userProfiles.watchLazy().listen((_) => ref.invalidateSelf());
+    final sub3 = isar.habitEntrys.watchLazy().listen((_) => ref.invalidateSelf());
+    final sub4 = isar.workoutLogs.watchLazy().listen((_) => ref.invalidateSelf());
+    final sub5 = isar.mealEntrys.watchLazy().listen((_) => ref.invalidateSelf());
+    ref.onDispose(() {
+      sub1.cancel();
+      sub2.cancel();
+      sub3.cancel();
+      sub4.cancel();
+      sub5.cancel();
+    });
 
     final rewards = await isar.rewardItems.where().findAll()
       ..sort((a, b) => a.createdAtMs.compareTo(b.createdAtMs));
@@ -64,7 +75,7 @@ class RewardsNotifier extends _$RewardsNotifier {
     for (final e in doneEntries) {
       countByDate[e.dateKey] = (countByDate[e.dateKey] ?? 0) + 1;
     }
-    final ironWill = countByDate.values.any((c) => c >= 10);
+    final ironWill = countByDate.values.any((c) => c >= 10); // 10 = total habit count
 
     final hasWorkout = await isar.workoutLogs.where().findFirst() != null;
     final hasMeal = await isar.mealEntrys.where().findFirst() != null;
