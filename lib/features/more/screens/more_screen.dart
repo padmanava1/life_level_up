@@ -67,7 +67,7 @@ class MoreScreen extends StatelessWidget {
                 _MoreTile(
                   icon: Icons.emoji_events_outlined,
                   label: 'Rewards',
-                  isComingSoon: true,
+                  onTap: () => context.push(RouteConstants.rewards),
                 ),
                 const SizedBox(height: AppSpacing.xxl),
               ]),

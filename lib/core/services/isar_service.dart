@@ -7,6 +7,7 @@ import '../../shared/models/workout_log.dart';
 import '../../shared/models/planner_task.dart';
 import '../../shared/models/meal_entry.dart';
 import '../../shared/models/grocery_item.dart';
+import '../../shared/models/reward_item.dart';
 
 class IsarService {
   IsarService._();
@@ -31,6 +32,7 @@ class IsarService {
         PlannerTaskSchema,
         MealEntrySchema,
         GroceryItemSchema,
+        RewardItemSchema,
       ],
       directory: dir.path,
     );
