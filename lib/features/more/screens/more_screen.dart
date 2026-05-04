@@ -42,6 +42,18 @@ class MoreScreen extends StatelessWidget {
                   label: 'Grocery List',
                   onTap: () => context.push(RouteConstants.grocery),
                 ),
+                const SizedBox(height: AppSpacing.sm),
+                _MoreTile(
+                  icon: Icons.bar_chart_rounded,
+                  label: 'Stats & Analytics',
+                  onTap: () => context.push(RouteConstants.stats),
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                _MoreTile(
+                  icon: Icons.emoji_events_outlined,
+                  label: 'Rewards',
+                  onTap: () => context.push(RouteConstants.rewards),
+                ),
                 const SizedBox(height: AppSpacing.lg),
                 Padding(
                   padding:
@@ -56,18 +68,6 @@ class MoreScreen extends StatelessWidget {
                   icon: Icons.restaurant_menu_rounded,
                   label: 'Meals & Nutrition',
                   isComingSoon: true,
-                ),
-                const SizedBox(height: AppSpacing.sm),
-                _MoreTile(
-                  icon: Icons.bar_chart_rounded,
-                  label: 'Stats & Analytics',
-                  onTap: () => context.push(RouteConstants.stats),
-                ),
-                const SizedBox(height: AppSpacing.sm),
-                _MoreTile(
-                  icon: Icons.emoji_events_outlined,
-                  label: 'Rewards',
-                  onTap: () => context.push(RouteConstants.rewards),
                 ),
                 const SizedBox(height: AppSpacing.xxl),
               ]),

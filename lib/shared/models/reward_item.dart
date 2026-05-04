@@ -9,5 +9,5 @@ class RewardItem {
   late String name;
   late int costXp;
   late bool isRedeemed;
-  late int createdAtMs;
+  late int createdAtMs; // milliseconds since epoch — default sort order
 }
