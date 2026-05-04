@@ -40,10 +40,8 @@ class RewardItemTile extends StatelessWidget {
         child: Row(
           children: [
             Icon(
-              item.isRedeemed
-                  ? Icons.check_circle_rounded
-                  : Icons.star_rounded,
-              color: item.isRedeemed ? Colors.green : AppColors.accent,
+              item.isRedeemed ? Icons.check_circle_rounded : Icons.star_rounded,
+              color: item.isRedeemed ? AppColors.success : AppColors.accent,
               size: 22,
             ),
             const SizedBox(width: AppSpacing.sm),
@@ -64,8 +62,9 @@ class RewardItemTile extends StatelessWidget {
                     ),
                     child: Text(
                       '${item.costXp} XP',
-                      style: AppTextStyles.labelSmall
-                          .copyWith(color: AppColors.textMuted),
+                      style: AppTextStyles.labelSmall.copyWith(
+                        color: AppColors.textMuted,
+                      ),
                     ),
                   ),
                 ],
