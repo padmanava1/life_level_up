@@ -29,6 +29,9 @@ subprojects {
             if (namespace == null) {
                 namespace = project.group.toString()
             }
+            if (compileSdk == null || compileSdk!! < 31) {
+                compileSdk = 31
+            }
         }
     }
 }
