@@ -1,11 +1,12 @@
 import 'package:isar/isar.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import '../../../core/constants/habit_constants.dart';
 import '../../../core/services/isar_provider.dart';
-import '../../../shared/models/reward_item.dart';
 import '../../../shared/models/habit_entry.dart';
-import '../../../shared/models/workout_log.dart';
 import '../../../shared/models/meal_entry.dart';
+import '../../../shared/models/reward_item.dart';
 import '../../../shared/models/user_profile.dart';
+import '../../../shared/models/workout_log.dart';
 
 part 'rewards_provider.g.dart';
 
@@ -75,7 +76,7 @@ class RewardsNotifier extends _$RewardsNotifier {
     for (final e in doneEntries) {
       countByDate[e.dateKey] = (countByDate[e.dateKey] ?? 0) + 1;
     }
-    final ironWill = countByDate.values.any((c) => c >= 10); // 10 = total habit count
+    final ironWill = countByDate.values.any((c) => c >= HabitConstants.habits.length);
 
     final hasWorkout = await isar.workoutLogs.where().findFirst() != null;
     final hasMeal = await isar.mealEntrys.where().findFirst() != null;
