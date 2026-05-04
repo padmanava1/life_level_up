@@ -48,16 +48,18 @@ class AchievementTile extends StatelessWidget {
         ),
         if (!achievement.isUnlocked)
           Positioned.fill(
-            child: Container(
-              decoration: BoxDecoration(
-                color: Colors.black.withValues(alpha: 0.4),
-                borderRadius: BorderRadius.circular(AppSpacing.md),
-              ),
-              alignment: Alignment.center,
-              child: const Icon(
-                Icons.lock_rounded,
-                color: Colors.white70,
-                size: 28,
+            child: IgnorePointer(
+              child: Container(
+                decoration: BoxDecoration(
+                  color: Colors.black.withValues(alpha: 0.4),
+                  borderRadius: BorderRadius.circular(AppSpacing.md),
+                ),
+                alignment: Alignment.center,
+                child: const Icon(
+                  Icons.lock_rounded,
+                  color: Colors.white70,
+                  size: 28,
+                ),
               ),
             ),
           ),
