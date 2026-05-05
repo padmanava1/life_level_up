@@ -24,6 +24,8 @@ dependencies:
   timezone: ^0.9.4
   cupertino_icons: ^1.0.8
 
+  flutter_native_splash: ^2.4.3
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -31,9 +33,27 @@ dev_dependencies:
   isar_generator: ^3.1.0+1
   riverpod_generator: ^2.4.0  # 2.4.x is the highest version compatible with isar_generator 3.x (needs analyzer <6.0.0 / source_gen ^1.x); riverpod_generator >=2.6.1 requires source_gen ^2.x which conflicts. Upgrade together with isar 4.x when available.
   build_runner: ^2.4.13
+  flutter_launcher_icons: ^0.14.3
   # custom_lint and riverpod_lint are excluded: isar_generator 3.x requires
   # analyzer <6.0.0, which conflicts with riverpod_lint >=2.6.1 (needs ^6.7.0 or ^7.0.0).
   # Re-enable once Isar 4.x (null-safe, updated generator) is stable.
 
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon/app_icon.png"
+  min_sdk_android: 21
+  adaptive_icon_background: "#0A0A0F"
+  adaptive_icon_foreground: "assets/icon/app_icon.png"
+
+flutter_native_splash:
+  color: "#0A0A0F"
+  image: assets/icon/app_icon.png
+  android_12:
+    color: "#0A0A0F"
+    image: assets/icon/app_icon.png
+
 flutter:
   uses-material-design: true
+  assets:
+    - assets/icon/
