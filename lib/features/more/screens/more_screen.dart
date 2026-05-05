@@ -54,21 +54,6 @@ class MoreScreen extends StatelessWidget {
                   label: 'Rewards',
                   onTap: () => context.push(RouteConstants.rewards),
                 ),
-                const SizedBox(height: AppSpacing.lg),
-                Padding(
-                  padding:
-                      const EdgeInsets.only(left: AppSpacing.xs, bottom: AppSpacing.sm),
-                  child: Text(
-                    'COMING SOON',
-                    style: AppTextStyles.labelSmall
-                        .copyWith(color: AppColors.textMuted),
-                  ),
-                ),
-                _MoreTile(
-                  icon: Icons.restaurant_menu_rounded,
-                  label: 'Meals & Nutrition',
-                  isComingSoon: true,
-                ),
                 const SizedBox(height: AppSpacing.xxl),
               ]),
             ),
@@ -83,13 +68,11 @@ class _MoreTile extends StatelessWidget {
   final IconData icon;
   final String label;
   final VoidCallback? onTap;
-  final bool isComingSoon;
 
   const _MoreTile({
     required this.icon,
     required this.label,
     this.onTap,
-    this.isComingSoon = false,
   });
 
   @override
@@ -104,38 +87,17 @@ class _MoreTile extends StatelessWidget {
           padding: const EdgeInsets.all(AppSpacing.md),
           child: Row(
             children: [
-              Icon(icon,
-                  color: isComingSoon
-                      ? AppColors.textMuted
-                      : AppColors.accent,
-                  size: 22),
+              Icon(icon, color: AppColors.accent, size: 22),
               const SizedBox(width: AppSpacing.md),
               Expanded(
                 child: Text(
                   label,
-                  style: AppTextStyles.bodyLarge.copyWith(
-                    color: isComingSoon
-                        ? AppColors.textMuted
-                        : AppColors.textPrimary,
-                  ),
+                  style: AppTextStyles.bodyLarge
+                      .copyWith(color: AppColors.textPrimary),
                 ),
               ),
-              if (!isComingSoon)
-                const Icon(Icons.chevron_right_rounded,
-                    color: AppColors.textMuted, size: 20),
-              if (isComingSoon)
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.sm, vertical: 2),
-                  decoration: BoxDecoration(
-                    color: AppColors.surfaceAlt,
-                    borderRadius:
-                        BorderRadius.circular(AppSpacing.xs),
-                  ),
-                  child: Text('Soon',
-                      style: AppTextStyles.labelSmall
-                          .copyWith(color: AppColors.textMuted)),
-                ),
+              const Icon(Icons.chevron_right_rounded,
+                  color: AppColors.textMuted, size: 20),
             ],
           ),
         ),

@@ -26,7 +26,7 @@ class WaterTrackerRow extends StatelessWidget {
           const SizedBox(width: AppSpacing.sm),
           Expanded(
             child: Text(
-              '$glasses / 12 glasses (${litres}ℓ)',
+              '$glasses / 12 glasses ($litresℓ)',
               style: AppTextStyles.bodyLarge,
             ),
           ),
