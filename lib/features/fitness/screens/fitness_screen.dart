@@ -7,6 +7,7 @@ import '../../../shared/widgets/app_scaffold.dart';
 import '../../../shared/widgets/loading_shimmer.dart';
 import '../providers/fitness_provider.dart';
 import '../widgets/add_workout_sheet.dart';
+import '../widgets/today_plan_card.dart';
 import '../widgets/workout_log_tile.dart';
 
 class FitnessScreen extends ConsumerWidget {
@@ -75,6 +76,11 @@ class _FitnessBodyState extends ConsumerState<_FitnessBody> {
               ),
             ],
           ),
+        ),
+        SliverPadding(
+          padding: const EdgeInsets.fromLTRB(
+              AppSpacing.md, AppSpacing.sm, AppSpacing.md, 0),
+          sliver: const SliverToBoxAdapter(child: TodayPlanCard()),
         ),
         if (state.todayLogs.isEmpty)
           const SliverFillRemaining(
