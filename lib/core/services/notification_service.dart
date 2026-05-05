@@ -64,6 +64,39 @@ class NotificationService {
     await _plugin.cancel(_idForHabit(habitType));
   }
 
+  Future<void> scheduleRoutineReminder(
+      int id, String label, String body, TimeOfDay time) async {
+    final now = tz.TZDateTime.now(tz.local);
+    var scheduled = tz.TZDateTime(
+        tz.local, now.year, now.month, now.day, time.hour, time.minute);
+    if (scheduled.isBefore(now)) {
+      scheduled = scheduled.add(const Duration(days: 1));
+    }
+
+    await _plugin.zonedSchedule(
+      id,
+      label,
+      body,
+      scheduled,
+      NotificationDetails(
+        android: AndroidNotificationDetails(
+          _channelId,
+          _channelName,
+          importance: Importance.defaultImportance,
+          priority: Priority.defaultPriority,
+        ),
+      ),
+      uiLocalNotificationDateInterpretation:
+          UILocalNotificationDateInterpretation.absoluteTime,
+      androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+      matchDateTimeComponents: DateTimeComponents.time,
+    );
+  }
+
+  Future<void> cancelRoutineReminder(int id) async {
+    await _plugin.cancel(id);
+  }
+
   int _idForHabit(String habitType) {
     final index =
         HabitConstants.habits.indexWhere((h) => h.type == habitType);
