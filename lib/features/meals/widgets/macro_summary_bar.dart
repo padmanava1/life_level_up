@@ -8,6 +8,9 @@ class MacroSummaryBar extends StatelessWidget {
   final int carbsG;
   final int fatG;
   final int calories;
+  final int? proteinTarget;
+  final int? caloriesTarget;
+  final VoidCallback? onEditTargets;
 
   const MacroSummaryBar({
     super.key,
@@ -15,6 +18,9 @@ class MacroSummaryBar extends StatelessWidget {
     required this.carbsG,
     required this.fatG,
     required this.calories,
+    this.proteinTarget,
+    this.caloriesTarget,
+    this.onEditTargets,
   });
 
   @override
@@ -24,13 +30,34 @@ class MacroSummaryBar extends StatelessWidget {
           horizontal: AppSpacing.md, vertical: AppSpacing.sm),
       child: Row(
         children: [
-          _MacroChip(label: '🥩 ${proteinG}g', sublabel: 'protein'),
+          _MacroChip(
+            label: proteinTarget != null
+                ? '🥩 $proteinG/$proteinTarget g'
+                : '🥩 ${proteinG}g',
+            sublabel: 'protein',
+          ),
           const SizedBox(width: AppSpacing.sm),
           _MacroChip(label: '🍞 ${carbsG}g', sublabel: 'carbs'),
           const SizedBox(width: AppSpacing.sm),
           _MacroChip(label: '🧈 ${fatG}g', sublabel: 'fat'),
           const SizedBox(width: AppSpacing.sm),
-          _MacroChip(label: '🔥 $calories', sublabel: 'kcal'),
+          _MacroChip(
+            label: caloriesTarget != null
+                ? '🔥 $calories/$caloriesTarget'
+                : '🔥 $calories',
+            sublabel: 'kcal',
+          ),
+          if (onEditTargets != null) ...[
+            const SizedBox(width: AppSpacing.xs),
+            GestureDetector(
+              onTap: onEditTargets,
+              child: const Icon(
+                Icons.tune_rounded,
+                size: 18,
+                color: AppColors.textMuted,
+              ),
+            ),
+          ],
         ],
       ),
     );
@@ -40,7 +67,6 @@ class MacroSummaryBar extends StatelessWidget {
 class _MacroChip extends StatelessWidget {
   final String label;
   final String sublabel;
-
   const _MacroChip({required this.label, required this.sublabel});
 
   @override

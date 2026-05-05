@@ -4,18 +4,21 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_text_styles.dart';
 
 class WaterTrackerRow extends StatelessWidget {
-  final int glasses; // current count (0–12)
+  final int glasses;
+  final int target;
   final ValueChanged<int> onChanged;
 
   const WaterTrackerRow({
     super.key,
     required this.glasses,
+    this.target = 12,
     required this.onChanged,
   });
 
   @override
   Widget build(BuildContext context) {
-    final litres = (glasses * 0.25).toStringAsFixed(1);
+    final litres       = (glasses * 0.25).toStringAsFixed(1);
+    final targetLitres = (target  * 0.25).toStringAsFixed(1);
 
     return Padding(
       padding: const EdgeInsets.symmetric(
@@ -26,7 +29,7 @@ class WaterTrackerRow extends StatelessWidget {
           const SizedBox(width: AppSpacing.sm),
           Expanded(
             child: Text(
-              '$glasses / 12 glasses ($litresℓ)',
+              '$glasses / $target glasses  (${litres}L / ${targetLitres}L)',
               style: AppTextStyles.bodyLarge,
             ),
           ),
@@ -37,8 +40,9 @@ class WaterTrackerRow extends StatelessWidget {
           ),
           IconButton(
             icon: const Icon(Icons.add_rounded),
-            color: glasses < 12 ? AppColors.accent : AppColors.textMuted,
-            onPressed: glasses < 12 ? () => onChanged(glasses + 1) : null,
+            color: glasses < target ? AppColors.accent : AppColors.textMuted,
+            onPressed:
+                glasses < target ? () => onChanged(glasses + 1) : null,
           ),
         ],
       ),

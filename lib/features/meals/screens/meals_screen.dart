@@ -7,10 +7,13 @@ import '../../../shared/models/meal_entry.dart';
 import '../../../shared/widgets/app_scaffold.dart';
 import '../../../shared/widgets/loading_shimmer.dart';
 import '../providers/meals_provider.dart';
+import '../providers/nutrition_targets_provider.dart';
 import '../widgets/add_meal_sheet.dart';
+import '../widgets/edit_targets_sheet.dart';
 import '../widgets/macro_summary_bar.dart';
 import '../widgets/meal_entry_tile.dart';
 import '../widgets/water_tracker_row.dart';
+import '../widgets/weekly_meal_plan_card.dart';
 
 class MealsScreen extends ConsumerWidget {
   const MealsScreen({super.key});
@@ -49,6 +52,19 @@ class _MealsBody extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final targetsAsync = ref.watch(nutritionTargetsProvider);
+    final targets = targetsAsync.value;
+
+    void openEditTargets() => showModalBottomSheet(
+          context: context,
+          isScrollControlled: true,
+          backgroundColor: AppColors.surface,
+          shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+          ),
+          builder: (_) => const EditTargetsSheet(),
+        );
+
     return CustomScrollView(
       slivers: [
         SliverAppBar(
@@ -67,6 +83,14 @@ class _MealsBody extends ConsumerWidget {
               ),
             ],
           ),
+          actions: [
+            IconButton(
+              icon: const Icon(Icons.tune_rounded, size: 20),
+              color: AppColors.textSecondary,
+              tooltip: 'Edit targets',
+              onPressed: openEditTargets,
+            ),
+          ],
         ),
         if (state.hasMacros)
           SliverToBoxAdapter(
@@ -75,13 +99,24 @@ class _MealsBody extends ConsumerWidget {
               carbsG: state.totalCarbsG,
               fatG: state.totalFatG,
               calories: state.totalCalories,
+              proteinTarget: targets?.proteinG,
+              caloriesTarget: targets?.caloriesTarget,
+              onEditTargets: openEditTargets,
             ),
           ),
         SliverToBoxAdapter(
           child: WaterTrackerRow(
             glasses: state.waterGlasses,
+            target: targets?.waterGlasses ?? 12,
             onChanged: (v) =>
                 ref.read(mealsNotifierProvider.notifier).setWaterGlasses(v),
+          ),
+        ),
+        const SliverToBoxAdapter(
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(
+                AppSpacing.md, AppSpacing.sm, AppSpacing.md, 0),
+            child: WeeklyMealPlanCard(),
           ),
         ),
         const SliverToBoxAdapter(
