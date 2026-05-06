@@ -9,4 +9,5 @@ abstract final class RouteConstants {
   static const String grocery       = '/more/grocery';
   static const String stats         = '/more/stats';
   static const String rewards       = '/more/rewards';
+  static const String backup        = '/more/backup';
 }

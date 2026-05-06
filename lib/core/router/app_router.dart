@@ -10,6 +10,7 @@ import '../../features/grocery/screens/grocery_screen.dart';
 import '../../features/planner/screens/planner_screen.dart';
 import '../../features/stats/screens/stats_screen.dart';
 import '../../features/rewards/screens/rewards_screen.dart';
+import '../../features/more/screens/backup_screen.dart';
 import '../../shared/widgets/app_shell.dart';
 import 'route_constants.dart';
 
@@ -60,6 +61,10 @@ final appRouter = GoRouter(
               GoRoute(
                 path: 'rewards',
                 builder: (_, __) => const RewardsScreen(),
+              ),
+              GoRoute(
+                path: 'backup',
+                builder: (_, __) => const BackupScreen(),
               ),
             ],
           ),

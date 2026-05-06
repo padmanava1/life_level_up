@@ -38,6 +38,12 @@ class MoreScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: AppSpacing.sm),
                 _MoreTile(
+                  icon: Icons.cloud_done_outlined,
+                  label: 'Backup & Restore',
+                  onTap: () => context.push(RouteConstants.backup),
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                _MoreTile(
                   icon: Icons.shopping_cart_outlined,
                   label: 'Grocery List',
                   onTap: () => context.push(RouteConstants.grocery),
