@@ -1,0 +1,40 @@
+abstract final class GroceryConstants {
+  static const List<Map<String, String>> weeklyItems = [
+    {'name': 'Eggs',       'qty': '30',      'cat': 'protein'},
+    {'name': 'Chicken',    'qty': '1.5 kg',  'cat': 'protein'},
+    {'name': 'Fish',       'qty': '1 kg',    'cat': 'protein'},
+    {'name': 'Paneer',     'qty': '500g',    'cat': 'protein'},
+    {'name': 'Curd',       'qty': '2 kg',    'cat': 'protein'},
+    {'name': 'Milk',       'qty': '7 L',     'cat': 'protein'},
+    {'name': 'Rice',       'qty': '',        'cat': 'staples'},
+    {'name': 'Atta',       'qty': '',        'cat': 'staples'},
+    {'name': 'Oats',       'qty': '',        'cat': 'staples'},
+    {'name': 'Dal',        'qty': '',        'cat': 'staples'},
+    {'name': 'Onion',      'qty': '',        'cat': 'vegetables'},
+    {'name': 'Tomato',     'qty': '',        'cat': 'vegetables'},
+    {'name': 'Spinach',    'qty': '',        'cat': 'vegetables'},
+    {'name': 'Cucumber',   'qty': '',        'cat': 'vegetables'},
+    {'name': 'Carrot',     'qty': '',        'cat': 'vegetables'},
+    {'name': 'Banana',     'qty': '',        'cat': 'fruits'},
+    {'name': 'Apple',      'qty': '',        'cat': 'fruits'},
+    {'name': 'Watermelon', 'qty': '',        'cat': 'fruits'},
+    {'name': 'Almonds',    'qty': '',        'cat': 'nuts'},
+    {'name': 'Flaxseed',   'qty': '',        'cat': 'nuts'},
+  ];
+
+  static const List<Map<String, String>> monthlyItems = [
+    {'name': 'Eggs',     'qty': '120',     'cat': 'protein'},
+    {'name': 'Chicken',  'qty': '7 kg',    'cat': 'protein'},
+    {'name': 'Fish',     'qty': '4 kg',    'cat': 'protein'},
+    {'name': 'Paneer',   'qty': '2–4 kg',  'cat': 'protein'},
+    {'name': 'Milk',     'qty': '28 L',    'cat': 'protein'},
+    {'name': 'Curd',     'qty': '8 kg',    'cat': 'protein'},
+    {'name': 'Rice',     'qty': '5 kg',    'cat': 'staples'},
+    {'name': 'Atta',     'qty': '5 kg',    'cat': 'staples'},
+    {'name': 'Oats',     'qty': '2 kg',    'cat': 'staples'},
+    {'name': 'Dal',      'qty': '4 kg',    'cat': 'staples'},
+    {'name': 'Almonds',  'qty': '500g',    'cat': 'nuts'},
+    {'name': 'Flaxseed', 'qty': '500g',    'cat': 'nuts'},
+    {'name': 'Peanuts',  'qty': '1 kg',    'cat': 'nuts'},
+  ];
+}
