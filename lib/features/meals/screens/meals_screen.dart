@@ -68,7 +68,7 @@ class _MealsScreenState extends ConsumerState<MealsScreen>
     return AppScaffold(
       floatingActionButton: _tabController.index == 0
           ? FloatingActionButton(
-              backgroundColor: AppColors.accent,
+              backgroundColor: AppColors.meals,
               foregroundColor: Colors.white,
               onPressed: _openAddMeal,
               child: const Icon(Icons.add_rounded),
@@ -102,8 +102,8 @@ class _MealsScreenState extends ConsumerState<MealsScreen>
           // ── Tab bar ────────────────────────────────────────────
           TabBar(
             controller: _tabController,
-            indicatorColor: AppColors.accent,
-            labelColor: AppColors.accent,
+            indicatorColor: AppColors.meals,
+            labelColor: AppColors.meals,
             unselectedLabelColor: AppColors.textMuted,
             labelStyle: AppTextStyles.labelSmall,
             tabs: const [
@@ -276,7 +276,7 @@ class _MealSection extends StatelessWidget {
             const Spacer(),
             IconButton(
               icon: const Icon(Icons.add_rounded, size: 20),
-              color: AppColors.accent,
+              color: AppColors.meals,
               onPressed: onAddTap,
             ),
           ],

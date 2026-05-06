@@ -23,12 +23,12 @@ class WorkoutLogTile extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(AppSpacing.sm),
             decoration: BoxDecoration(
-              color: AppColors.accent.withValues(alpha: 0.15),
+              color: AppColors.fitness.withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(AppSpacing.sm),
             ),
             child: Icon(
               log.isCardio ? Icons.directions_run_rounded : Icons.fitness_center_rounded,
-              color: AppColors.accent,
+              color: AppColors.fitness,
               size: 20,
             ),
           ),

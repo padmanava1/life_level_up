@@ -9,7 +9,7 @@ abstract final class AppTheme {
     brightness: Brightness.dark,
     scaffoldBackgroundColor: AppColors.background,
     colorScheme: const ColorScheme.dark(
-      primary: AppColors.accent,
+      primary: AppColors.dashboard,
       surface: AppColors.surface,
       error: AppColors.error,
     ),
@@ -20,7 +20,6 @@ abstract final class AppTheme {
     ),
     bottomNavigationBarTheme: const BottomNavigationBarThemeData(
       backgroundColor: AppColors.surface,
-      selectedItemColor: AppColors.accent,
       unselectedItemColor: AppColors.textMuted,
       showUnselectedLabels: true,
       type: BottomNavigationBarType.fixed,

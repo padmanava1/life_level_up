@@ -70,7 +70,7 @@ class _ScoreRingPainter extends CustomPainter {
         2 * math.pi * percent,
         false,
         Paint()
-          ..color = AppColors.accent
+          ..color = AppColors.dashboard
           ..strokeWidth = strokeWidth
           ..style = PaintingStyle.stroke
           ..strokeCap = StrokeCap.round,
@@ -83,7 +83,7 @@ class _ScoreRingPainter extends CustomPainter {
       canvas.drawCircle(
         Offset(tipX, tipY),
         strokeWidth / 2,
-        Paint()..color = AppColors.accentGlow..style = PaintingStyle.fill,
+        Paint()..color = AppColors.dashboard.withOpacity(0.15)..style = PaintingStyle.fill,
       );
     }
   }

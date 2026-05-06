@@ -7,7 +7,7 @@ part of 'notification_settings_provider.dart';
 // **************************************************************************
 
 String _$notificationSettingsNotifierHash() =>
-    r'2a2c2c22cd297ecde2f91459a21c2f2e4d76cdd3';
+    r'e484dc2d0897c21af5a6cbf91ba5c54a91906daa';
 
 /// See also [NotificationSettingsNotifier].
 @ProviderFor(NotificationSettingsNotifier)

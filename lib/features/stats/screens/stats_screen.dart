@@ -49,8 +49,8 @@ class _StatsScreenState extends ConsumerState<StatsScreen>
         title: Text('Stats & Analytics', style: AppTextStyles.titleLarge),
         bottom: TabBar(
           controller: _tabController,
-          indicatorColor: AppColors.accent,
-          labelColor: AppColors.accent,
+          indicatorColor: AppColors.planner,
+          labelColor: AppColors.planner,
           unselectedLabelColor: AppColors.textMuted,
           labelStyle: AppTextStyles.labelSmall,
           tabs: const [
@@ -280,7 +280,7 @@ class _StatsLoading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
+    return SingleChildScrollView(
       padding: const EdgeInsets.all(AppSpacing.md),
       child: Column(
         children: List.generate(

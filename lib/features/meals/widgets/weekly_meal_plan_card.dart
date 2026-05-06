@@ -71,11 +71,11 @@ class _DayPlanRow extends StatelessWidget {
         padding: const EdgeInsets.all(AppSpacing.sm),
         decoration: BoxDecoration(
           color: isToday
-              ? AppColors.accent.withValues(alpha: 0.08)
+              ? AppColors.meals.withValues(alpha: 0.08)
               : AppColors.surface,
           borderRadius: BorderRadius.circular(AppSpacing.sm),
           border: isToday
-              ? Border.all(color: AppColors.accent.withValues(alpha: 0.3))
+              ? Border.all(color: AppColors.meals.withValues(alpha: 0.3))
               : null,
         ),
         child: Column(
@@ -87,7 +87,7 @@ class _DayPlanRow extends StatelessWidget {
                   plan.dayName.toUpperCase(),
                   style: AppTextStyles.labelSmall.copyWith(
                     color: isToday
-                        ? AppColors.accent
+                        ? AppColors.meals
                         : AppColors.textSecondary,
                     fontWeight: FontWeight.w700,
                   ),
@@ -97,7 +97,7 @@ class _DayPlanRow extends StatelessWidget {
                   Text(
                     '← today',
                     style: AppTextStyles.labelSmall
-                        .copyWith(color: AppColors.accent),
+                        .copyWith(color: AppColors.meals),
                   ),
                 ],
               ],

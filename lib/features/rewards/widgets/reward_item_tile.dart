@@ -41,7 +41,7 @@ class RewardItemTile extends StatelessWidget {
           children: [
             Icon(
               item.isRedeemed ? Icons.check_circle_rounded : Icons.star_rounded,
-              color: item.isRedeemed ? AppColors.success : AppColors.accent,
+              color: item.isRedeemed ? AppColors.success : AppColors.rewards,
               size: 22,
             ),
             const SizedBox(width: AppSpacing.sm),
@@ -75,7 +75,7 @@ class RewardItemTile extends StatelessWidget {
               child: Text(
                 item.isRedeemed ? 'Redeemed' : 'Redeem',
                 style: AppTextStyles.bodyMedium.copyWith(
-                  color: canRedeem ? AppColors.accent : AppColors.textMuted,
+                  color: canRedeem ? AppColors.rewards : AppColors.textMuted,
                 ),
               ),
             ),

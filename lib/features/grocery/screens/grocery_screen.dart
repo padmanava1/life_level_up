@@ -83,7 +83,7 @@ class _GroceryScreenState extends ConsumerState<GroceryScreen>
                         child: Text(
                           'Clear checked',
                           style: AppTextStyles.bodyMedium
-                              .copyWith(color: AppColors.accent),
+                              .copyWith(color: AppColors.meals),
                         ),
                       );
                     },
@@ -96,8 +96,8 @@ class _GroceryScreenState extends ConsumerState<GroceryScreen>
           // ── Tab bar ──────────────────────────────────────────────
           TabBar(
             controller: _tabController,
-            indicatorColor: AppColors.accent,
-            labelColor: AppColors.accent,
+            indicatorColor: AppColors.meals,
+            labelColor: AppColors.meals,
             unselectedLabelColor: AppColors.textMuted,
             labelStyle: AppTextStyles.labelSmall,
             tabs: const [
@@ -143,7 +143,7 @@ class _GroceryScreenState extends ConsumerState<GroceryScreen>
                 ),
                 IconButton(
                   icon: const Icon(Icons.check_rounded),
-                  color: AppColors.accent,
+                  color: AppColors.meals,
                   onPressed: _submitAdd,
                 ),
               ],

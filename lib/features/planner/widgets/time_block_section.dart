@@ -75,7 +75,7 @@ class _TimeBlockSectionState extends ConsumerState<TimeBlockSection> {
             const Spacer(),
             IconButton(
               icon: const Icon(Icons.add_rounded, size: 20),
-              color: AppColors.accent,
+              color: AppColors.planner,
               onPressed: () => setState(() => _isAdding = true),
             ),
           ],

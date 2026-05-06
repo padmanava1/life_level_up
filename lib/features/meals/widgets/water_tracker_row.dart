@@ -35,12 +35,12 @@ class WaterTrackerRow extends StatelessWidget {
           ),
           IconButton(
             icon: const Icon(Icons.remove_rounded),
-            color: glasses > 0 ? AppColors.accent : AppColors.textMuted,
+            color: glasses > 0 ? AppColors.meals : AppColors.textMuted,
             onPressed: glasses > 0 ? () => onChanged(glasses - 1) : null,
           ),
           IconButton(
             icon: const Icon(Icons.add_rounded),
-            color: glasses < target ? AppColors.accent : AppColors.textMuted,
+            color: glasses < target ? AppColors.meals : AppColors.textMuted,
             onPressed:
                 glasses < target ? () => onChanged(glasses + 1) : null,
           ),

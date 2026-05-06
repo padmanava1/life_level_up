@@ -94,7 +94,7 @@ class GroceryItemTile extends StatelessWidget {
               Checkbox(
                 value: isDone,
                 onChanged: (_) => onToggle(),
-                activeColor: AppColors.accent,
+                activeColor: AppColors.meals,
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(4)),
               ),

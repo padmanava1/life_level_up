@@ -79,9 +79,9 @@ class _RewardsScreenState extends ConsumerState<RewardsScreen>
                     title: Text('Rewards', style: AppTextStyles.titleLarge),
                     bottom: TabBar(
                       controller: _tabController,
-                      labelColor: AppColors.accent,
+                      labelColor: AppColors.rewards,
                       unselectedLabelColor: AppColors.textMuted,
-                      indicatorColor: AppColors.accent,
+                      indicatorColor: AppColors.rewards,
                       tabs: const [
                         Tab(text: 'Achievements'),
                         Tab(text: 'Rewards'),
@@ -181,7 +181,7 @@ class _RewardsScreenState extends ConsumerState<RewardsScreen>
                     IconButton(
                       icon: const Icon(Icons.check_rounded),
                       color: _canSubmit
-                          ? AppColors.accent
+                          ? AppColors.rewards
                           : AppColors.textMuted,
                       onPressed: _canSubmit ? _submitReward : null,
                     ),

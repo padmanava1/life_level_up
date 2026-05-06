@@ -80,14 +80,14 @@ class _AddWorkoutSheetState extends ConsumerState<AddWorkoutSheet> {
                 label: const Text('Sets / Reps'),
                 selected: !_isCardio,
                 onSelected: (_) => setState(() => _isCardio = false),
-                selectedColor: AppColors.accent,
+                selectedColor: AppColors.fitness,
               ),
               const SizedBox(width: AppSpacing.sm),
               ChoiceChip(
                 label: const Text('Cardio'),
                 selected: _isCardio,
                 onSelected: (_) => setState(() => _isCardio = true),
-                selectedColor: AppColors.accent,
+                selectedColor: AppColors.fitness,
               ),
             ],
           ),
@@ -125,7 +125,7 @@ class _AddWorkoutSheetState extends ConsumerState<AddWorkoutSheet> {
             child: ElevatedButton(
               onPressed: _isLoading ? null : _submit,
               style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.accent,
+                backgroundColor: AppColors.fitness,
                 foregroundColor: Colors.white,
                 padding:
                     const EdgeInsets.symmetric(vertical: AppSpacing.md),

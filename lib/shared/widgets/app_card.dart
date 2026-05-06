@@ -16,7 +16,7 @@ class AppCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.surfaceAlt,
         borderRadius: BorderRadius.circular(AppSpacing.md),
-        border: Border.all(color: AppColors.accentGlow, width: 1),
+        border: Border.all(color: AppColors.surfaceAlt, width: 1),
       ),
       child: child,
     );

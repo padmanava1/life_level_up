@@ -72,7 +72,7 @@ class _RingPainter extends CustomPainter {
         2 * math.pi * percent,
         false,
         Paint()
-          ..color = AppColors.accent
+          ..color = AppColors.habits
           ..strokeWidth = strokeWidth
           ..style = PaintingStyle.stroke
           ..strokeCap = StrokeCap.round,

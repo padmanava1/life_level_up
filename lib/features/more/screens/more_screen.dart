@@ -87,7 +87,7 @@ class _MoreTile extends StatelessWidget {
           padding: const EdgeInsets.all(AppSpacing.md),
           child: Row(
             children: [
-              Icon(icon, color: AppColors.accent, size: 22),
+              Icon(icon, color: AppColors.planner, size: 22),
               const SizedBox(width: AppSpacing.md),
               Expanded(
                 child: Text(

@@ -61,7 +61,7 @@ class XpBar extends StatelessWidget {
                   value: val,
                   minHeight: 6,
                   backgroundColor: AppColors.surfaceAlt,
-                  valueColor: const AlwaysStoppedAnimation(AppColors.accent),
+                  valueColor: const AlwaysStoppedAnimation(AppColors.dashboard),
                 ),
               ),
             ),
@@ -82,7 +82,7 @@ class _LevelBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: AppSpacing.xs),
       decoration: BoxDecoration(
-        color: AppColors.accent,
+        color: AppColors.dashboard,
         borderRadius: BorderRadius.circular(AppSpacing.sm),
       ),
       child: Text(

@@ -73,7 +73,7 @@ class _HabitTileState extends State<HabitTile> {
                       Text(
                         '+${widget.definition.xp} XP',
                         style: AppTextStyles.labelSmall.copyWith(
-                          color: AppColors.accent,
+                          color: AppColors.habits,
                         ),
                       ),
                     ],
@@ -91,7 +91,7 @@ class _HabitTileState extends State<HabitTile> {
             child: Text(
               '+${widget.definition.xp} XP',
               style: AppTextStyles.labelSmall.copyWith(
-                color: AppColors.accent,
+                color: AppColors.habits,
                 fontWeight: FontWeight.w700,
               ),
             )
@@ -119,13 +119,13 @@ class _HabitIcon extends StatelessWidget {
       height: 40,
       decoration: BoxDecoration(
         color: isDone
-            ? AppColors.accent.withValues(alpha: 0.15)
+            ? AppColors.habits.withValues(alpha: 0.15)
             : AppColors.surfaceAlt,
         borderRadius: BorderRadius.circular(12),
       ),
       child: Icon(
         icon,
-        color: isDone ? AppColors.accent : AppColors.textMuted,
+        color: isDone ? AppColors.habits : AppColors.textMuted,
         size: 20,
       ),
     );
@@ -144,9 +144,9 @@ class _HabitCheckbox extends StatelessWidget {
       width: 28,
       height: 28,
       decoration: BoxDecoration(
-        color: isDone ? AppColors.accent : Colors.transparent,
+        color: isDone ? AppColors.habits : Colors.transparent,
         border: Border.all(
-          color: isDone ? AppColors.accent : AppColors.textMuted,
+          color: isDone ? AppColors.habits : AppColors.textMuted,
           width: 2,
         ),
         borderRadius: BorderRadius.circular(8),

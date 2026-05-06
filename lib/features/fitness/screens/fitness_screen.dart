@@ -24,7 +24,7 @@ class FitnessScreen extends ConsumerWidget {
         data: (state) => _FitnessBody(state: state),
       ),
       floatingActionButton: FloatingActionButton(
-        backgroundColor: AppColors.accent,
+        backgroundColor: AppColors.fitness,
         foregroundColor: Colors.white,
         onPressed: () => showModalBottomSheet(
           context: context,

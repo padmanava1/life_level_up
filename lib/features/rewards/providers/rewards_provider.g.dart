@@ -6,7 +6,7 @@ part of 'rewards_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$rewardsNotifierHash() => r'0425a2286b80161afeaf6a0d9a3c0878e2ccb28a';
+String _$rewardsNotifierHash() => r'3375ad7e6cd35048f364ce4a9a08ba8fab560d61';
 
 /// See also [RewardsNotifier].
 @ProviderFor(RewardsNotifier)

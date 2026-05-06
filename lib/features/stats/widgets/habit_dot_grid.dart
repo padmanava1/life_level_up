@@ -102,7 +102,7 @@ class HabitDotGrid extends StatelessWidget {
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             color: isDone
-                                ? AppColors.accent
+                                ? AppColors.planner
                                 : const Color(0x00000000),
                             border: isDone
                                 ? null

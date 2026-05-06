@@ -85,7 +85,7 @@ class _AddMealSheetState extends ConsumerState<AddMealSheet> {
                   label: Text(_capitalize(t)),
                   selected: _mealType == t,
                   onSelected: (_) => setState(() => _mealType = t),
-                  selectedColor: AppColors.accent,
+                  selectedColor: AppColors.meals,
                 );
               }).toList(),
             ),
@@ -148,7 +148,7 @@ class _AddMealSheetState extends ConsumerState<AddMealSheet> {
               value: _isHomemade,
               onChanged: (v) => setState(() => _isHomemade = v),
               title: const Text('🏠 Homemade'),
-              activeThumbColor: AppColors.accent,
+              activeThumbColor: AppColors.meals,
               contentPadding: EdgeInsets.zero,
             ),
             SwitchListTile(
@@ -164,7 +164,7 @@ class _AddMealSheetState extends ConsumerState<AddMealSheet> {
               child: ElevatedButton(
                 onPressed: _isLoading ? null : _submit,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.accent,
+                  backgroundColor: AppColors.meals,
                   foregroundColor: Colors.white,
                   padding:
                       const EdgeInsets.symmetric(vertical: AppSpacing.md),

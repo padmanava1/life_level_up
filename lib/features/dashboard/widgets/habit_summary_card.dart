@@ -30,7 +30,7 @@ class HabitSummaryCard extends StatelessWidget {
                   Icon(
                     def.icon,
                     size: 16,
-                    color: isDone ? AppColors.accent : AppColors.textMuted,
+                    color: isDone ? AppColors.dashboard : AppColors.textMuted,
                   ),
                   const SizedBox(width: AppSpacing.sm),
                   Expanded(

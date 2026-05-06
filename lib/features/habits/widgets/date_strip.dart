@@ -70,10 +70,10 @@ class _DateStripState extends State<DateStrip> {
               duration: const Duration(milliseconds: 200),
               margin: const EdgeInsets.symmetric(horizontal: 3, vertical: 8),
               decoration: BoxDecoration(
-                color: isSelected ? AppColors.accent : AppColors.surfaceAlt,
+                color: isSelected ? AppColors.habits : AppColors.surfaceAlt,
                 borderRadius: BorderRadius.circular(12),
                 border: isToday && !isSelected
-                    ? Border.all(color: AppColors.accent, width: 1)
+                    ? Border.all(color: AppColors.habits, width: 1)
                     : null,
               ),
               child: Column(

@@ -15,7 +15,7 @@ class QuoteCard extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(Icons.format_quote_rounded, color: AppColors.accent, size: 22),
+          const Icon(Icons.format_quote_rounded, color: AppColors.dashboard, size: 22),
           const SizedBox(width: AppSpacing.sm),
           Expanded(
             child: Text(

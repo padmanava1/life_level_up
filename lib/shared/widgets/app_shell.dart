@@ -43,6 +43,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
       ),
       bottomNavigationBar: AppBottomNav(
         currentIndex: widget.navigationShell.currentIndex,
+        selectedColor: AppColors.forIndex(widget.navigationShell.currentIndex),
         onTap: (index) => widget.navigationShell.goBranch(
           index,
           initialLocation: index == widget.navigationShell.currentIndex,

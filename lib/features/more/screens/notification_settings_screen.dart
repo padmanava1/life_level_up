@@ -74,17 +74,17 @@ class NotificationSettingsScreen extends ConsumerWidget {
                           ListTile(
                             contentPadding: EdgeInsets.zero,
                             leading: Icon(def.icon,
-                                color: AppColors.accent, size: 22),
+                                color: AppColors.planner, size: 22),
                             title: Text(def.label,
                                 style: AppTextStyles.bodyLarge),
                             subtitle: s.enabled
                                 ? Text(timeLabel,
                                     style: AppTextStyles.bodyMedium.copyWith(
-                                        color: AppColors.accent))
+                                        color: AppColors.planner))
                                 : null,
                             trailing: Switch(
                               value: s.enabled,
-                              activeColor: AppColors.accent,
+                              activeColor: AppColors.planner,
                               onChanged: (_) => ref
                                   .read(
                                       notificationSettingsNotifierProvider
@@ -139,13 +139,13 @@ class NotificationSettingsScreen extends ConsumerWidget {
                             ListTile(
                               contentPadding: EdgeInsets.zero,
                               leading: const Icon(Icons.schedule_rounded,
-                                  color: AppColors.accent, size: 22),
+                                  color: AppColors.planner, size: 22),
                               title: Text(s.def.label,
                                   style: AppTextStyles.bodyLarge),
                               subtitle: s.enabled
                                   ? Text(timeLabel,
                                       style: AppTextStyles.bodyMedium
-                                          .copyWith(color: AppColors.accent))
+                                          .copyWith(color: AppColors.planner))
                                   : Text(
                                       '$defaultLabel (default)',
                                       style: AppTextStyles.bodyMedium
@@ -154,7 +154,7 @@ class NotificationSettingsScreen extends ConsumerWidget {
                                     ),
                               trailing: Switch(
                                 value: s.enabled,
-                                activeColor: AppColors.accent,
+                                activeColor: AppColors.planner,
                                 onChanged: (_) => ref
                                     .read(routineNotifProvider.notifier)
                                     .toggle(s.def.key),

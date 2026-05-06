@@ -40,7 +40,7 @@ class TodayPlanCard extends StatelessWidget {
                     width: 6,
                     height: 6,
                     decoration: const BoxDecoration(
-                      color: AppColors.accent,
+                      color: AppColors.fitness,
                       shape: BoxShape.circle,
                     ),
                   ),
@@ -70,7 +70,7 @@ class _TypeBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (color, label) = switch (type) {
-      'strength' => (AppColors.accent, 'STRENGTH'),
+      'strength' => (AppColors.fitness, 'STRENGTH'),
       'cardio'   => (AppColors.success, 'CARDIO'),
       _          => (AppColors.textSecondary, 'RECOVERY'),
     };

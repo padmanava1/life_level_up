@@ -51,7 +51,7 @@ class _LevelUpOverlayState extends State<_LevelUpOverlay> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(Icons.emoji_events, color: AppColors.accent, size: 80)
+                const Icon(Icons.emoji_events, color: AppColors.dashboard, size: 80)
                     .animate()
                     .scale(begin: const Offset(0, 0), end: const Offset(1, 1), duration: 400.ms, curve: Curves.elasticOut)
                     .then()
@@ -59,7 +59,7 @@ class _LevelUpOverlayState extends State<_LevelUpOverlay> {
                 const SizedBox(height: AppSpacing.md),
                 Text(
                   'Level ${widget.level} Unlocked!',
-                  style: AppTextStyles.displayLarge.copyWith(color: AppColors.accent),
+                  style: AppTextStyles.displayLarge.copyWith(color: AppColors.dashboard),
                 )
                     .animate(delay: 300.ms)
                     .fadeIn(duration: 400.ms)

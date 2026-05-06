@@ -40,7 +40,7 @@ class WorkoutBarChart extends StatelessWidget {
               barRods: [
                 BarChartRodData(
                   toY: entry.value.count.toDouble(),
-                  color: AppColors.accent,
+                  color: AppColors.planner,
                   width: isThirtyDay ? 6.0 : 14.0,
                   borderRadius:
                       const BorderRadius.vertical(top: Radius.circular(4)),
