@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../core/constants/health_constants.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_text_styles.dart';
@@ -10,88 +11,145 @@ import '../providers/meals_provider.dart';
 import '../providers/nutrition_targets_provider.dart';
 import '../widgets/add_meal_sheet.dart';
 import '../widgets/edit_targets_sheet.dart';
+import '../widgets/health_goal_card.dart';
 import '../widgets/macro_summary_bar.dart';
 import '../widgets/meal_entry_tile.dart';
 import '../widgets/water_tracker_row.dart';
 import '../widgets/weekly_meal_plan_card.dart';
 
-class MealsScreen extends ConsumerWidget {
+class MealsScreen extends ConsumerStatefulWidget {
   const MealsScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<MealsScreen> createState() => _MealsScreenState();
+}
+
+class _MealsScreenState extends ConsumerState<MealsScreen>
+    with SingleTickerProviderStateMixin {
+  late final TabController _tabController;
+
+  @override
+  void initState() {
+    super.initState();
+    _tabController = TabController(length: 2, vsync: this);
+    _tabController.addListener(() => setState(() {}));
+  }
+
+  @override
+  void dispose() {
+    _tabController.dispose();
+    super.dispose();
+  }
+
+  void _openAddMeal() => showModalBottomSheet(
+        context: context,
+        isScrollControlled: true,
+        backgroundColor: AppColors.surface,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        ),
+        builder: (_) => const AddMealSheet(),
+      );
+
+  void _openEditTargets() => showModalBottomSheet(
+        context: context,
+        isScrollControlled: true,
+        backgroundColor: AppColors.surface,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        ),
+        builder: (_) => const EditTargetsSheet(),
+      );
+
+  @override
+  Widget build(BuildContext context) {
     final mealsAsync = ref.watch(mealsNotifierProvider);
 
     return AppScaffold(
-      body: mealsAsync.when(
-        loading: () => const _MealsLoading(),
-        error: (e, _) => Center(child: Text('Error: $e')),
-        data: (state) => _MealsBody(state: state),
-      ),
-      floatingActionButton: FloatingActionButton(
-        backgroundColor: AppColors.accent,
-        foregroundColor: Colors.white,
-        onPressed: () => showModalBottomSheet(
-          context: context,
-          isScrollControlled: true,
-          backgroundColor: AppColors.surface,
-          shape: const RoundedRectangleBorder(
-            borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      floatingActionButton: _tabController.index == 0
+          ? FloatingActionButton(
+              backgroundColor: AppColors.accent,
+              foregroundColor: Colors.white,
+              onPressed: _openAddMeal,
+              child: const Icon(Icons.add_rounded),
+            )
+          : null,
+      body: Column(
+        children: [
+          // ── App bar ────────────────────────────────────────────
+          SafeArea(
+            bottom: false,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.md, AppSpacing.md, AppSpacing.sm, 0),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text('Meals & Nutrition',
+                        style: AppTextStyles.titleLarge),
+                  ),
+                  IconButton(
+                    icon: const Icon(Icons.tune_rounded, size: 20),
+                    color: AppColors.textSecondary,
+                    tooltip: 'Edit targets',
+                    onPressed: _openEditTargets,
+                  ),
+                ],
+              ),
+            ),
           ),
-          builder: (_) => const AddMealSheet(),
-        ),
-        child: const Icon(Icons.add_rounded),
+
+          // ── Tab bar ────────────────────────────────────────────
+          TabBar(
+            controller: _tabController,
+            indicatorColor: AppColors.accent,
+            labelColor: AppColors.accent,
+            unselectedLabelColor: AppColors.textMuted,
+            labelStyle: AppTextStyles.labelSmall,
+            tabs: const [
+              Tab(text: 'Meals'),
+              Tab(text: 'Health'),
+            ],
+          ),
+
+          // ── Tab content ────────────────────────────────────────
+          Expanded(
+            child: TabBarView(
+              controller: _tabController,
+              children: [
+                mealsAsync.when(
+                  loading: () => const _MealsLoading(),
+                  error: (e, _) => Center(child: Text('Error: $e')),
+                  data: (state) => _MealsTabContent(
+                    state: state,
+                    onEditTargets: _openEditTargets,
+                  ),
+                ),
+                const _HealthTab(),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
 }
 
-class _MealsBody extends ConsumerWidget {
+// ── Meals tab (was _MealsBody) ─────────────────────────────────────────────
+
+class _MealsTabContent extends ConsumerWidget {
   final MealsState state;
-  const _MealsBody({required this.state});
+  final VoidCallback onEditTargets;
+
+  const _MealsTabContent({required this.state, required this.onEditTargets});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final targetsAsync = ref.watch(nutritionTargetsProvider);
     final targets = targetsAsync.value;
 
-    void openEditTargets() => showModalBottomSheet(
-          context: context,
-          isScrollControlled: true,
-          backgroundColor: AppColors.surface,
-          shape: const RoundedRectangleBorder(
-            borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-          ),
-          builder: (_) => const EditTargetsSheet(),
-        );
-
     return CustomScrollView(
       slivers: [
-        SliverAppBar(
-          backgroundColor: AppColors.background,
-          pinned: true,
-          expandedHeight: 0,
-          elevation: 0,
-          title: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text('Meals & Nutrition', style: AppTextStyles.titleLarge),
-              Text(
-                '${state.todayMeals.length} meal${state.todayMeals.length == 1 ? '' : 's'} today',
-                style: AppTextStyles.bodyMedium
-                    .copyWith(color: AppColors.textSecondary),
-              ),
-            ],
-          ),
-          actions: [
-            IconButton(
-              icon: const Icon(Icons.tune_rounded, size: 20),
-              color: AppColors.textSecondary,
-              tooltip: 'Edit targets',
-              onPressed: openEditTargets,
-            ),
-          ],
-        ),
         if (state.hasMacros)
           SliverToBoxAdapter(
             child: MacroSummaryBar(
@@ -101,7 +159,7 @@ class _MealsBody extends ConsumerWidget {
               calories: state.totalCalories,
               proteinTarget: targets?.proteinG,
               caloriesTarget: targets?.caloriesTarget,
-              onEditTargets: openEditTargets,
+              onEditTargets: onEditTargets,
             ),
           ),
         SliverToBoxAdapter(
@@ -175,6 +233,25 @@ class _MealsBody extends ConsumerWidget {
   }
 }
 
+// ── Health tab ─────────────────────────────────────────────────────────────
+
+class _HealthTab extends StatelessWidget {
+  const _HealthTab();
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView.separated(
+      padding: const EdgeInsets.all(AppSpacing.md),
+      itemCount: HealthConstants.goals.length,
+      separatorBuilder: (_, __) => const SizedBox(height: AppSpacing.sm),
+      itemBuilder: (context, i) =>
+          HealthGoalCard(goal: HealthConstants.goals[i]),
+    );
+  }
+}
+
+// ── Meal section ───────────────────────────────────────────────────────────
+
 class _MealSection extends StatelessWidget {
   final String title;
   final List<MealEntry> meals;
@@ -221,6 +298,8 @@ class _MealSection extends StatelessWidget {
     );
   }
 }
+
+// ── Loading ────────────────────────────────────────────────────────────────
 
 class _MealsLoading extends StatelessWidget {
   const _MealsLoading();
