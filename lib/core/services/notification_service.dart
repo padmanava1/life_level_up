@@ -14,17 +14,32 @@ class NotificationService {
   final _plugin = FlutterLocalNotificationsPlugin();
 
   Future<void> init() async {
+    debugPrint('[NOTIF] init() started');
     tz.initializeTimeZones();
+    tz.setLocalLocation(tz.getLocation('Asia/Kolkata'));
+    debugPrint('[NOTIF] timezone set to: ${tz.local.name}');
 
     const androidSettings =
-        AndroidInitializationSettings('@mipmap/ic_launcher');
+        AndroidInitializationSettings('ic_notification');
     const initSettings = InitializationSettings(android: androidSettings);
-    await _plugin.initialize(initSettings);
+    final initialized = await _plugin.initialize(initSettings);
+    debugPrint('[NOTIF] plugin initialized: $initialized');
 
-    await _plugin
+    final androidPlugin = _plugin
         .resolvePlatformSpecificImplementation<
-            AndroidFlutterLocalNotificationsPlugin>()
-        ?.requestNotificationsPermission();
+            AndroidFlutterLocalNotificationsPlugin>();
+    debugPrint('[NOTIF] androidPlugin resolved: ${androidPlugin != null}');
+
+    final notifGranted = await androidPlugin?.requestNotificationsPermission();
+    debugPrint('[NOTIF] POST_NOTIFICATIONS granted: $notifGranted');
+
+    final exactGranted = await androidPlugin?.requestExactAlarmsPermission();
+    debugPrint('[NOTIF] requestExactAlarmsPermission result: $exactGranted');
+
+    final canExact = await androidPlugin?.canScheduleExactNotifications();
+    debugPrint('[NOTIF] canScheduleExactNotifications: $canExact');
+
+    debugPrint('[NOTIF] init() complete');
   }
 
   Future<void> scheduleHabitReminder(
@@ -49,6 +64,7 @@ class NotificationService {
         android: AndroidNotificationDetails(
           _channelId,
           _channelName,
+          icon: 'ic_notification',
           importance: Importance.defaultImportance,
           priority: Priority.defaultPriority,
         ),
@@ -82,6 +98,7 @@ class NotificationService {
         android: AndroidNotificationDetails(
           _channelId,
           _channelName,
+          icon: 'ic_notification',
           importance: Importance.defaultImportance,
           priority: Priority.defaultPriority,
         ),
@@ -95,6 +112,31 @@ class NotificationService {
 
   Future<void> cancelRoutineReminder(int id) async {
     await _plugin.cancel(id);
+  }
+
+  // TEST ONLY — remove after verifying notifications work
+  Future<void> scheduleTestNotification() async {
+    debugPrint('[NOTIF] scheduleTestNotification() called');
+    try {
+      // Layer 4 test: immediate show() — needs only POST_NOTIFICATIONS, no scheduling
+      await _plugin.show(
+        9999,
+        'Test: Immediate Notification',
+        'Layer 4 OK — basic show() works. Timezone: ${tz.local.name}',
+        const NotificationDetails(
+          android: AndroidNotificationDetails(
+            _channelId,
+            _channelName,
+            icon: 'ic_notification',
+            importance: Importance.max,
+            priority: Priority.high,
+          ),
+        ),
+      );
+      debugPrint('[NOTIF] show() called successfully');
+    } catch (e, st) {
+      debugPrint('[NOTIF] show() ERROR: $e\n$st');
+    }
   }
 
   int _idForHabit(String habitType) {
